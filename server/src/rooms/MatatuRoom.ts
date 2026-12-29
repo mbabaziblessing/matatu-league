@@ -41,6 +41,7 @@ export class MatatuRoom extends Room<{ state: RoomState }> {
     this.setState(new MatatuRoomState());
     this.state.phase = "waiting";
     this.state.turnNumber = 0;
+    this.state.gameNumber = 0;
     this.state.rulesJson = JSON.stringify(rules);
 
     this.onMessage("fill_with_bots", (client) => {
@@ -79,6 +80,7 @@ export class MatatuRoom extends Room<{ state: RoomState }> {
     player.connected = true;
     player.away = false;
     player.handCount = 0;
+    player.wins = 0;
     this.state.players.set(String(seat), player);
 
     client.view = new StateView();
@@ -130,9 +132,11 @@ export class MatatuRoom extends Room<{ state: RoomState }> {
       const existing = this.seat(seat);
       if (existing && !existing.isBot) continue;
       const bot = new PlayerSchema();
+      const name = `Computer ${seat + 1}`;
       bot.sessionId = "";
       bot.seat = seat;
-      bot.name = `Computer ${seat + 1}`;
+      bot.name = name;
+      bot.wins = existing?.name === name ? existing.wins : 0;
       bot.isBot = true;
       bot.connected = false;
       bot.away = false;
@@ -146,6 +150,7 @@ export class MatatuRoom extends Room<{ state: RoomState }> {
     this.loggedActions = 0;
     this.humans().forEach((p) => (p.away = false));
     this.state.phase = "playing";
+    this.state.gameNumber++;
     this.state.resultJson = "";
     this.state.history.clear();
     this.state.discard.clear();
@@ -230,6 +235,7 @@ export class MatatuRoom extends Room<{ state: RoomState }> {
     this.secondTimer?.clear();
     this.state.phase = "finished";
     this.state.resultJson = JSON.stringify(this.game.result);
+    this.seat(this.game.result.standings[0].seat)!.wins++;
 
     // Verified match record. Delivery to the player platform is not built yet.
     console.log(JSON.stringify({

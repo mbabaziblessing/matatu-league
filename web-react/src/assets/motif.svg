@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 110">
+  <g fill="none" stroke="#9fd6b4" stroke-width="2.5">
+    <path d="M140 3L192 55L140 107L88 55Z"/><path d="M140 20L175 55L140 90L105 55Z"/><path d="M140 37L158 55L140 73L122 55Z"/>
+    <path d="M66 17L104 55L66 93L28 55Z"/><path d="M66 34L87 55L66 76L45 55Z"/>
+    <path d="M214 17L252 55L214 93L176 55Z"/><path d="M214 34L235 55L214 76L193 55Z"/>
+    <path d="M22 36L3 55L22 74M258 36L277 55L258 74"/>
+  </g>
+</svg>

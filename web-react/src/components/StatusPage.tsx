@@ -7,7 +7,7 @@ const STATUS: [string, string[]][] = [
     "Private rooms with room codes; computer players fill empty seats",
   ]],
   ["Partly implemented", [
-    "Rules: configurable in a server file, draft awaiting approval; no admin screen yet",
+    "Rules: main Classic rules confirmed, card points and draw rules awaiting approval; no admin screen yet",
     "Quick match: joins the next open table; no skill-based matching",
     "Match history: live move list only; finished matches are logged, not stored",
   ]],

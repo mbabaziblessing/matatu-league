@@ -15,6 +15,7 @@ export const PlayerSchema = schema({
   away: "boolean",                           // missed too many turns
   hand: { array: CardSchema, view: true },   // private: only its owner receives it
   handCount: "number",                       // public
+  wins: "number",                            // games won at this table
 });
 
 export const MatatuRoomState = schema({
@@ -30,6 +31,7 @@ export const MatatuRoomState = schema({
   pendingPick: "number",
   mayPass: "boolean",         // current player drew a card they may still play
   turnNumber: "number",
+  gameNumber: "number",       // counts rematches at this table
   turnSeconds: "number",
   elapsedSeconds: "number",
   history: { array: "string" },

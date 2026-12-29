@@ -1,45 +1,50 @@
-import { useEffect, useState } from "react";
+import { memo, type CSSProperties } from "react";
 import type { PlayerView } from "../colyseus";
+import { Countdown } from "./Countdown";
 
-function Countdown({ seconds, turn }: { seconds: number; turn: number }) {
-  const [left, setLeft] = useState(seconds);
-  useEffect(() => {
-    const end = Date.now() + seconds * 1000;
-    const tick = () => setLeft(Math.max(0, Math.ceil((end - Date.now()) / 1000)));
-    tick();
-    const timer = setInterval(tick, 250);
-    return () => clearInterval(timer);
-  }, [seconds, turn]);
-  return <span className="countdown">{left}s</span>;
+const POSITION = ["me", "left", "top", "right"] as const;
+const MAX_BACKS = 10;
+
+function playerStatus(player: PlayerView): string {
+  if (player.isBot) return "";
+  return !player.connected ? "Reconnecting…" : player.away ? "Away" : "";
 }
 
-export function PlayerSeat({
+/** An opponent: name plate and face-down cards. Only the card count is known here. */
+export const PlayerSeat = memo(function PlayerSeat({
   player,
   position,
   active,
-  you,
   turnSeconds,
   turnNumber,
 }: {
   player: PlayerView;
   position: number;
   active: boolean;
-  you: boolean;
   turnSeconds: number;
   turnNumber: number;
 }) {
-  const status = player.isBot
-    ? "Computer"
-    : !player.connected ? "Reconnecting…" : player.away ? "Away" : "";
-
+  const status = playerStatus(player);
+  const backs = Math.min(player.handCount, MAX_BACKS);
   return (
-    <div className={`seat pos${position}${active ? " active" : ""}`}>
-      <span className="avatar">{player.name.slice(0, 1).toUpperCase()}</span>
-      <span className="seat-info">
-        <strong>{player.name}{you ? " (you)" : ""}</strong>
-        <small>{player.handCount} cards{status && ` · ${status}`}</small>
-      </span>
-      {active && turnSeconds > 0 && <Countdown seconds={turnSeconds} turn={turnNumber} />}
+    <div className={`seat ${POSITION[position]}${active ? " active" : ""}`}>
+      <div className="plate">
+        <span className="avatar">{player.name.slice(0, 1).toUpperCase()}</span>
+        <span className="plate-info">
+          <strong>{player.name}</strong>
+          <span className="badges">
+            <span className="badge">{player.handCount} {player.handCount === 1 ? "card" : "cards"}</span>
+            {player.wins > 0 && <span className="wins">★ {player.wins}</span>}
+            {status && <small>{status}</small>}
+          </span>
+        </span>
+        {active && turnSeconds > 0 && <Countdown seconds={turnSeconds} turn={turnNumber} />}
+      </div>
+      <div className="backs" aria-hidden="true">
+        {Array.from({ length: backs }, (_, i) => (
+          <i key={i} style={{ "--fan": backs > 1 ? (2 * i) / (backs - 1) - 1 : 0 } as CSSProperties} />
+        ))}
+      </div>
     </div>
   );
-}
+});

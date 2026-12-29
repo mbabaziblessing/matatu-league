@@ -2,15 +2,11 @@
 
 import { SUITS, type Suit } from "./cards.ts";
 import type { MatatuGame } from "./engine.ts";
-import { handPoints, isCutCard } from "./rules.ts";
 
 export function playBotTurn(game: MatatuGame): void {
   const seat = game.current;
   const hand = game.hands[seat];
-  // Only cut with a light hand.
-  const legal = game
-    .legalCards(seat)
-    .filter((c) => !isCutCard(c, game.cutSuit, game.rules) || handPoints(hand, game.rules) <= 25);
+  const legal = game.legalCards(seat);
 
   if (legal.length === 0) {
     if (game.drawnCardId) game.pass(seat);

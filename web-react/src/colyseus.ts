@@ -15,6 +15,7 @@ export interface PlayerView {
   away: boolean;
   hand?: readonly Card[];
   handCount: number;
+  wins: number;
 }
 
 export interface TableState {
@@ -30,6 +31,7 @@ export interface TableState {
   pendingPick: number;
   mayPass: boolean;
   turnNumber: number;
+  gameNumber: number;
   turnSeconds: number;
   elapsedSeconds: number;
   history: readonly string[];

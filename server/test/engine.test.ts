@@ -108,6 +108,22 @@ test("a configured cut limit blocks a heavy hand", () => {
   assert.equal(game.play(0, "hearts_7").ok, false);
 });
 
+test("the cut has no point limit, for players or the computer", () => {
+  const heavy = [card("K", "clubs"), card("2", "clubs"), card("A", "clubs")]; // 53 points
+  for (const move of [(g: MatatuGame) => g.play(0, "hearts_7"), playBotTurn]) {
+    const game = setup([[card("7", "hearts"), card("K", "clubs"), card("2", "clubs")], heavy, filler, filler]);
+    move(game);
+    assert.equal(game.result?.reason, "cut");
+  }
+});
+
+test("an Ace cannot cancel a pick", () => {
+  const game = setup([[card("2", "hearts"), ...filler], [card("A", "hearts"), card("9", "spades")], filler, filler]);
+  game.play(0, "hearts_2");
+  assert.equal(game.play(1, "hearts_A", "clubs").ok, false);
+  assert.equal(game.pendingPick, 2);
+});
+
 test("emptying your hand wins", () => {
   const game = setup([[card("9", "hearts")], filler, filler, filler]);
   game.play(0, "hearts_9");

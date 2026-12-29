@@ -10,18 +10,18 @@
 - `.github/workflows/deploy.yml` runs `npm ci` at the repository root, which has no `package.json`, so that
   GitHub Pages deployment cannot succeed as written. Not changed.
 
-## Rules awaiting approval
+## Classic rules
 
-`server/config/classic-ruleset.json` is a **draft** based on public descriptions
-([whopasswho.com](https://whopasswho.com/blog/matatu-card-game-rules), [matatu.pro](https://matatu.pro/how-to-play)).
-Sources disagree, so please confirm:
+`server/config/classic-ruleset.json` holds the rules the server enforces.
 
-| Question | Draft setting | Field |
+Confirmed by the product owner: 2 picks two and stacks, 8 skips, Jack reverses, Ace calls the suit but cannot
+cancel a pick, the 7 of the starting suit cuts with no point limit, four players, seven cards, no jokers and no
+penalty 3s.
+
+Still to confirm (the ruleset stays marked `draft` until then):
+
+| Question | Current setting | Field |
 |---|---|---|
-| Does Jack reverse, or skip like 8? | Reverses | `specials.J` |
-| Are 3s or Jokers penalty cards? | No (no jokers) | `specials`, `jokers` |
-| Can an Ace cancel a pick? | No | `picking.aceCancels` |
-| Is cutting limited to a light hand (for example 30 points)? | No limit | `cutting.maxHandPoints` |
 | May a drawn card be played at once? | No | `drawing.drawnCardPlayable` |
 | Empty draw pile: reshuffle or count hands? | Reshuffle | `drawing.whenStockEmpty` |
 | Card points | 2=25, A=15, K=13, Q=12, J=11, others face value | `cardPoints` |
