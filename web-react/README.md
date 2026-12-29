@@ -1,19 +1,10 @@
-# UNO Demo — React + R3F
+# Matatu League — web client
 
-![Screenshot](screenshot.webp)
-
-3D web client for [Turn-Based UNO Demo](../README.md) built with [React](https://react.dev/), [React Three Fiber](https://docs.pmnd.rs/react-three-fiber), [Colyseus TypeScript SDK](https://docs.colyseus.io/getting-started/typescript), and Vite.
-
-## Setup
+Mobile-first React client for the [Matatu League game server](../server/).
 
 ```bash
 npm install
-npm run dev
+npm run dev      # expects the server on ws://localhost:2567 (override with VITE_WS_URL)
 ```
 
-Make sure the [game server](../server/) is running on port 2567.
-
-## Controls
-
-- **Click** — Play a card
-- **Hover** — Preview playable cards
+The browser only highlights legal cards; the server validates every move.
