@@ -1,41 +1,24 @@
-# Demo: Turn-Based UNO Card Game
+# Matatu League
 
-![Turn-Based UNO Demo](sharing.webp)
+Online Ugandan Matatu for four players. _Play Matatu. Climb the League._ — matatuleague.com
 
-A multiplayer UNO card game built with [Colyseus](https://colyseus.io/). Multiple frontend implementations share the same authoritative game server.
+Built on [Colyseus](https://colyseus.io/) 0.17: the server is authoritative, deploys on its own, and keeps every hand private.
 
-## Project Structure
+| Path | Contents |
+|---|---|
+| `server/` | Game server (`npm run dev`, `npm test`) |
+| `server/shared/matatu/` | Rules engine |
+| `server/config/classic-ruleset.json` | The configurable ruleset (**draft**) |
+| `web-react/` | Web client (`npm run dev`) |
+| `haxe/`, `gamemaker/`, `defold/`, `godot/`, `unity/` | Original demo clients, kept for future work. They still speak the old protocol and **do not work** with this server. |
 
-The `server/` directory contains the shared game server powered by Colyseus 0.17.
+See [docs/STAGE1.md](docs/STAGE1.md) for the audit, the rules awaiting approval and what is left.
 
-| Client | Directory | Rendering | Platforms | Screenshot |
-|---|---|---|---|---|
-| React + R3F | [`web-react/`](web-react/) | 3D | Web | ![React](web-react/screenshot.webp) |
-| Haxe + Heaps | [`haxe/`](haxe/) | 2D | Web, Desktop | ![Haxe](haxe/screenshot.webp) |
-| GameMaker | [`gamemaker/`](gamemaker/) | 2D | Desktop, Web | ![GameMaker](gamemaker/screenshot.webp) |
-| Defold | [`defold/`](defold/) | 2D | Desktop, Web | ![Defold](defold/screenshot.webp) |
-| Godot | [`godot/`](godot/) | 2D | Desktop, Web | ![Godot](godot/screenshot.webp) |
-| Unity | [`unity/`](unity/) | 3D | Desktop, Web, Mobile | ![Unity](unity/screenshot.webp) |
+## Production
 
-## Getting Started
+Run the server with `NODE_ENV=production` (this disables the playground and monitor, which expose all cards)
+and build the client with `VITE_WS_URL` set to the server's `wss://` address. `GET /health` reports server health.
 
-Start the server:
+## Credits and licence
 
-```bash
-cd server && npm install
-npm run dev
-```
-
-See each client's README for setup instructions.
-
-## Assets
-
-Card art from [4Colour Cards](https://verzatiledev.itch.io/4colour) by VerzatileDev.
-
-## Disclaimer
-
-"UNO" is a registered trademark of Mattel, Inc. This project is not affiliated with, endorsed by, or sponsored by Mattel. It is an independent, open-source fan project created for educational and demonstration purposes only.
-
-## License
-
-MIT — See [LICENSE](LICENSE) file.
+Based on the Colyseus turn-based card game demo, Copyright (c) 2026 Endel Dreyer, MIT — see [LICENSE](LICENSE).

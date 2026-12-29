@@ -1,12 +1,16 @@
 import { defineServer, defineRoom, playground, monitor } from "colyseus";
-import { UnoRoom } from "./rooms/UnoRoom.ts";
+import { MatatuRoom } from "./rooms/MatatuRoom.ts";
 
 export default defineServer({
   rooms: {
-    uno: defineRoom(UnoRoom)
+    matatu: defineRoom(MatatuRoom)
   },
   express: (app) => {
-    app.use("/", playground());
-    app.use("/monitor", monitor());
+    app.get("/health", (_req: unknown, res: any) => res.json({ ok: true }));
+    // Developer tools expose full room state (including hands): never in production.
+    if (process.env.NODE_ENV !== "production") {
+      app.use("/", playground());
+      app.use("/monitor", monitor());
+    }
   },
 })

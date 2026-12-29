@@ -1,0 +1,26 @@
+{
+  "id": "classic-draft-1",
+  "name": "Classic Matatu",
+  "version": 1,
+  "status": "draft",
+  "players": 4,
+  "jokers": 0,
+  "handSize": 7,
+  "direction": 1,
+  "matching": { "bySuit": true, "byRank": true },
+  "specials": {
+    "2": { "effect": "pick", "count": 2 },
+    "8": { "effect": "skip" },
+    "J": { "effect": "reverse" },
+    "A": { "effect": "changeSuit" }
+  },
+  "picking": { "stacking": true, "sameRankOnly": true, "aceCancels": false },
+  "drawing": { "drawnCardPlayable": false, "whenStockEmpty": "reshuffle" },
+  "cutting": { "enabled": true, "rank": "7", "maxHandPoints": null },
+  "finishing": { "canFinishOnSpecial": true },
+  "cardPoints": {
+    "A": 15, "2": 25, "3": 3, "4": 4, "5": 5, "6": 6, "7": 7,
+    "8": 8, "9": 9, "10": 10, "J": 11, "Q": 12, "K": 13, "JOKER": 50
+  },
+  "time": { "turnSeconds": 25, "matchMinutes": 15, "maxMissedTurns": 3 }
+}
